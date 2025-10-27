@@ -1,4 +1,5 @@
 import React from 'react';
+import { toast } from 'react-toastify'; // <-- Added import
 
 import { calculatePriceDetails } from 'utils.js/product';
 
@@ -16,11 +17,13 @@ function cartReducer(state, action) {
           ...currentEntry,
           quantity: currentEntry.quantity + 1,
         };
+        toast.warning('Quantity increased!'); // <-- Toast for quantity increase
       } else {
         newEntry = {
           ...product,
           quantity: 1,
         };
+        toast.success('Item added to cart!'); // <-- Toast for new item add
       }
 
       const { finalPrice } = calculatePriceDetails(product.price);
@@ -42,11 +45,13 @@ function cartReducer(state, action) {
       let newEntry;
       if (currentEntry.quantity === 1) {
         newEntry = null;
+        toast.info('Item removed from cart!'); // <-- Toast for remove
       } else {
         newEntry = {
           ...currentEntry,
           quantity: currentEntry.quantity - 1,
         };
+        toast.warning('Quantity decreased!'); // <-- Toast for decrease
       }
 
       const { finalPrice } = calculatePriceDetails(product.price);
@@ -84,7 +89,7 @@ function CartProvider({ children }) {
 function useCartState() {
   const context = React.useContext(CartStateContext);
   if (context === undefined) {
-    throw new Error('useCountState must be used within a CountProvider');
+    throw new Error('useCartState must be used within a CartProvider'); // <-- Corrected error message
   }
   return context;
 }
@@ -92,7 +97,7 @@ function useCartState() {
 function useCartDispatch() {
   const context = React.useContext(CartDispatchContext);
   if (context === undefined) {
-    throw new Error('useCountDispatch must be used within a CountProvider');
+    throw new Error('useCartDispatch must be used within a CartProvider'); // <-- Corrected error message
   }
   return context;
 }
